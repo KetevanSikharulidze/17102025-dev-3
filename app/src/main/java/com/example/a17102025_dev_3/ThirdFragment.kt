@@ -10,13 +10,14 @@ import com.example.a17102025_dev_3.databinding.FragmentThirdBinding
 
 class ThirdFragment : Fragment() {
 
-    lateinit var binding : FragmentThirdBinding
+    lateinit var _binding : FragmentThirdBinding
+    private val binding get() = _binding
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        binding = FragmentThirdBinding.inflate(layoutInflater, container, false)
+    ): View {
+        _binding = FragmentThirdBinding.inflate(layoutInflater, container, false)
         return binding.root
     }
 
@@ -26,8 +27,7 @@ class ThirdFragment : Fragment() {
 //        binding.apply {
 //
 //        }
-        val button = thirdFragmentButton
-        button.setOnClickListener {
+        thirdFragmentButton.setOnClickListener {
             replaceFragment(FourthFragment())
         }
     }
